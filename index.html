@@ -315,7 +315,8 @@ function show(i,animate){
  [...daysEl.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  const d=days[i];
  headEl.innerHTML=`${icon[d.icon]}<div><h3>${d.title}</h3><p>${d.note}</p></div>`;
- document.getElementById('scene').innerHTML=scenes[i];
+ const sceneIndexByIcon={d1:0,d2:1,d3:4,d4:3,d5:2};
+ document.getElementById('scene').innerHTML=scenes[sceneIndexByIcon[d.icon]];
  tlEl.innerHTML=d.items.map(x=>`<li style="--c:${x.c}"><div class="card"><time>${x.time}</time>
  <h4>${x.title}${x.must?'<span class="must">Must-see</span>':''}</h4>
  <img class="place-photo" src="${x.photo||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80'}" alt="${x.title}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80'">
