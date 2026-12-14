@@ -315,7 +315,7 @@ function show(i,animate){
  [...daysEl.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  const d=days[i];
  headEl.innerHTML=`${icon[d.icon]}<div><h3>${d.title}</h3><p>${d.note}</p></div>`;
- const sceneIndexByIcon={d1:0,d2:1,d3:4,d4:3,d5:2};
+ const sceneIndexByIcon={d1:0,d2:1,d3:2,d4:3,d5:4};
  document.getElementById('scene').innerHTML=scenes[sceneIndexByIcon[d.icon]];
  tlEl.innerHTML=d.items.map(x=>`<li style="--c:${x.c}"><div class="card"><time>${x.time}</time>
  <h4>${x.title}${x.must?'<span class="must">Must-see</span>':''}</h4>
